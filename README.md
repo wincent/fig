@@ -1,3 +1,21 @@
+<p align="center">
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="./assets/fig-dark.svg"
+    >
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="./assets/fig-light.svg"
+    >
+    <img
+      alt="fig"
+      src="./assets/fig-light.svg"
+      width="240"
+    >
+  </picture>
+</p>
+
 # Fig (`@wincent/fig`)
 
 Fig is a zero-runtime-dependency TypeScript configuration framework for managing dotfiles and system configuration across machines and overlays. Extracted from [`wincent/wincent`](https://github.com/wincent/wincent) (see [wincent#92](https://github.com/wincent/wincent/issues/92)).

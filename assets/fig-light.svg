@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 100" fill="none">
+  <title>fig</title>
+  <path d="M42 24C39 36 12 41 12 63C12 81 26 91 44 91C62 91 76 81 76 63C76 44 56 37 49 24C47 20 44 20 42 24Z" fill="#7952B3"/>
+  <path d="M46 19C47 7 59 4 73 6C70 18 59 24 46 19Z" fill="#31966B"/>
+  <g stroke="#FFF" stroke-width="3.5" stroke-linecap="round">
+    <path d="M27 52H61M27 63H61M27 74H61"/>
+  </g>
+  <g fill="#FFF">
+    <circle cx="38" cy="52" r="4.5"/>
+    <circle cx="51" cy="63" r="4.5"/>
+    <circle cx="41" cy="74" r="4.5"/>
+  </g>
+  <g stroke="#242331" stroke-width="8.5"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M108 74V34Q108 19 123 19"/>
+    <path d="M97 39H122"/>
+    <path d="M138 39V74"/>
+    <circle cx="177" cy="56.5" r="17.5"/>
+    <path d="M194.5 39V74C194.5 94 172 97 161 86"/>
+  </g>
+  <circle cx="138" cy="21" r="5.3" fill="#7952B3"/>
+</svg>

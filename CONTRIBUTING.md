@@ -18,7 +18,7 @@ jj git remote add github git@github.com:wincent/fig.git
 Configure Jujutsu repo settings and track `main` on the GitHub mirror:
 
 ```sh
-jj config set --repo git.fetch '["github", "origin"]'
+jj config set --repo git.fetch '["origin", "github"]'
 jj config set --repo git.push '["origin", "github"]'
 jj git fetch
 jj bookmark track main@github

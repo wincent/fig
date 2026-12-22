@@ -1,0 +1,30 @@
+{
+  "name": "@wincent/fig",
+  "version": "0.0.1",
+  "description": "An absurd configuration framework",
+  "repository": "https://github.com/wincent/fig.git",
+  "license": "Unlicense",
+  "author": "Greg Hurrell <greg@hurrell.net>",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./Context.ts": "./src/Context.ts"
+  },
+  "bin": {
+    "fig": "./bin/fig"
+  },
+  "scripts": {
+    "format": "bin/format",
+    "format:check": "bin/check-format",
+    "test": "bin/test",
+    "typecheck": "bin/tsc --isolatedDeclarations"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "dprint": "0.66.3",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=24.22.1"
+  }
+}

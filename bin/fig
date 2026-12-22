@@ -1,0 +1,17 @@
+#!/bin/sh
+
+set -e
+
+SCRIPT_PATH="$0"
+while [ -L "$SCRIPT_PATH" ]; do
+  LINK_DIR=$(cd "$(dirname "$SCRIPT_PATH")" && pwd)
+  TARGET=$(readlink "$SCRIPT_PATH")
+  case "$TARGET" in
+    /*) SCRIPT_PATH="$TARGET" ;;
+    *) SCRIPT_PATH="$LINK_DIR/$TARGET" ;;
+  esac
+done
+
+FIG_ROOT=$(cd "$(dirname "$SCRIPT_PATH")/.." && pwd)
+
+exec node "$FIG_ROOT/src/main.mts" "$@"

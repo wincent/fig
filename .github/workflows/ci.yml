@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+    branches: [main, next, pu]
+  pull_request:
+    branches: [main, next, pu]
+
+permissions:
+  contents: read
+
+jobs:
+  check-lockfile:
+    runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        node-version: [24.22.1]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm clean-install
+
+  dprint:
+    runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        node-version: [24.22.1]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm clean-install
+      - run: bin/check-format
+
+  test:
+    runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        node-version: [24.22.1]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Use Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm clean-install
+      - run: bin/tsc --isolatedDeclarations
+      - run: bin/test

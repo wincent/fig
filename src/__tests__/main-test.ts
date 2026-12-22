@@ -463,6 +463,23 @@ task('report files', async () => {
     fromBase.stderr,
   );
 
+  // Running from inside a configured overlay that also has its own
+  // fig.config.ts preserves configured order (does not promote overlay ahead of base).
+  await writeFile(
+    join(overlay, 'fig.config.ts'),
+    'export default {platforms: {}};',
+  );
+  const fromOverlay = await runFig(overlay);
+  assert.deepStrictEqual(
+    fromOverlay.events,
+    [
+      'EVENT .zshrc=base zshrc',
+      'EVENT .npmrc=corp npmrc',
+      'EVENT .zshrc.local=corp zshrc',
+    ],
+    fromOverlay.stderr,
+  );
+
   // 4. --no-overlays overrides ~/.config/fig/config.json.
   const disabled = await runFig(base, '--no-overlays');
   assert.deepStrictEqual(

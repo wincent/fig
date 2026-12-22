@@ -191,14 +191,19 @@ export default async function getOptions(
 
   // Base root resolution order:
   // 1. Explicit `--root=<dir>` if supplied.
-  // 2. Current working directory if it contains `fig.config.ts`.
-  // 3. First entry in `overlays` (from CLI or `~/.config/fig/config.json`).
+  // 2. If `cwd` is already listed in `overlays`, keep the configured overlay
+  //    order (don't promote a higher-precedence overlay ahead of the base root).
+  // 3. Otherwise, `cwd` if it contains `fig.config.ts`.
+  // 4. Otherwise, first entry in `overlays` (from CLI or `~/.config/fig/config.json`).
   let baseRoot: string | null = cliRoot;
   let remainingOverlays: Array<string> = validatedOverlays;
 
   if (!baseRoot) {
     const cwd = realpathSync(process.cwd());
-    if (existsSync(path.join(cwd, 'fig.config.ts'))) {
+    if (validatedOverlays.includes(cwd)) {
+      baseRoot = validatedOverlays[0];
+      remainingOverlays = validatedOverlays.slice(1);
+    } else if (existsSync(path.join(cwd, 'fig.config.ts'))) {
       baseRoot = cwd;
     } else if (validatedOverlays.length) {
       baseRoot = validatedOverlays[0];

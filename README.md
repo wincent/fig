@@ -65,6 +65,20 @@ Overlays layer in order (later entries override earlier ones):
 - **`aspects/<name>/index.ts`**: imported from every root that provides one; tasks, handlers, and `variables()` callbacks chain in root order.
 - **`resource.*`**: `file()`, `template()`, and `support()` resolve top-down (highest-precedence overlay shadows lower roots); `files()` and `templates()` union globs with shadowing; `allFiles()` and `allTemplates()` return every existing copy from lowest to highest precedence for direct use with `mergePaths()`.
 
+#### Merging static files
+
+`allFiles()` returns every copy of a resource in lowest-to-highest precedence order, so passing the result to `mergePaths()` inside a `variables()` callback merges JSON object files across overlays instead of shadowing them wholesale:
+
+```typescript
+variables(async () => {
+  const config = await mergePaths(...resource.allFiles('.docker/config.json'));
+
+  return {dockerConfig: JSON.stringify(config, null, 2)};
+});
+```
+
+`mergePaths()` merges right-to-left, so later (higher-precedence) overlays win. Overlay fragments can remain plain static JSON in `aspects/<name>/files/`; the derived variable can then be written directly with `file({contents: ...})` or interpolated by a template. See [this concrete example merging Docker, Pi, and `tasks` configs](https://github.com/wincent/wincent/blob/58db6d3ba07dca35f67730329be6c77f12746567/aspects/dotfiles/index.ts#L24-L38) across overlays.
+
 ## Philosophy
 
 Fig was born out of frustration with heavyweight frameworks like [Ansible](https://github.com/ansible/ansible) that involve a huge dependency footprint and present a mere illusion of "declarative" configuration around something that is an inherently imperative/procedural process.
@@ -211,7 +225,7 @@ The levels are, from lowest to highest precedence (with higher-precedence overla
 | Aspect (static)  | Defined in `aspects/*/aspect.json` or `aspects/*/aspect.ts` across active roots                                    |
 | Aspect (derived) | Derived using [the `variables()` API](./src/dsl/variables.ts) (chained across base and overlays)                   |
 
-Inside an aspect's `variables()` callback, both the callback argument and `variable()` expose levels 1 through 7 (plus any earlier overlay's derived values). The callback's returned overrides are merged afterward to produce the final task variables. During derivation, tasks, and handlers, Fig scopes the aspect identity and variables to the current async execution; tasks and handlers also have a scoped task name. Shared helpers and async work started in that scope see the same context, without leaking it between parallel aspects. Outside execution, variable lookups use global variables. Custom callback queues must preserve their callers' async context, as Fig's [`lock()`](./src/lock.ts) does.
+Inside an aspect's `variables()` callback, both the callback argument and `variable()` expose levels 1 through 7 (plus any earlier overlay's derived values). The callback's returned overrides are merged afterward to produce the final task variables. Derived variables can also read and merge resources from all active roots via `resource.allFiles()`/`allTemplates()` and `mergePaths()` (see ["Merging static files"](#merging-static-files)). During derivation, tasks, and handlers, Fig scopes the aspect identity and variables to the current async execution; tasks and handlers also have a scoped task name. Shared helpers and async work started in that scope see the same context, without leaking it between parallel aspects. Outside execution, variable lookups use global variables. Custom callback queues must preserve their callers' async context, as Fig's [`lock()`](./src/lock.ts) does.
 
 ## Extensibility
 

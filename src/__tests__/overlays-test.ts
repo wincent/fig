@@ -58,16 +58,18 @@ describe('readUserConfig()', () => {
 });
 
 describe('mergeAspectVariables()', () => {
-  it('unions and deduplicates files and templates while merging other variables', () => {
+  it('unions and deduplicates files, symlinks, and templates', () => {
     const merged = mergeAspectVariables(
       {
         files: ['.zshrc', '.npmrc'],
+        symlinks: ['.vim', '.config/nvim'],
         templates: ['.config/git/config.erb'],
         otherList: ['a', 'b'],
         nested: {a: 1, b: 2},
       },
       {
         files: ['.npmrc', '.zshrc.local'],
+        symlinks: ['.config/nvim', '.config/nvim-local'],
         templates: ['.config/git/config.erb', '.work.erb'],
         otherList: ['c'],
         nested: {b: 3, c: 4},
@@ -76,6 +78,7 @@ describe('mergeAspectVariables()', () => {
 
     assert.deepStrictEqual(merged, {
       files: ['.zshrc', '.npmrc', '.zshrc.local'],
+      symlinks: ['.vim', '.config/nvim', '.config/nvim-local'],
       templates: ['.config/git/config.erb', '.work.erb'],
       otherList: ['c'],
       nested: {a: 1, b: 3, c: 4},

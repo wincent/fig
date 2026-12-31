@@ -14,7 +14,7 @@ import {
 import type {JSONValue} from './types/JSONValue.ts';
 import type {Variables} from './types/Variables.ts';
 
-const ADDITIVE_VARIABLE_KEYS = ['files', 'templates'] as const;
+const ADDITIVE_VARIABLE_KEYS = ['files', 'symlinks', 'templates'] as const;
 
 async function readRawAspect(directory: string): Promise<unknown> {
   const tsPath = resolve(join(directory, 'aspect.ts'));

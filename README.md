@@ -61,7 +61,7 @@ Overlays layer in order (later entries override earlier ones):
 
 - **`fig.config.ts`**: merges global `variables`, `profiles`, and `platforms` (appending deduplicated aspect entries so overlays can declare overlay-only aspects).
 - **`variables.ts`**: dynamic global variables merged across all active roots.
-- **`aspects/<name>/aspect.json` (or `aspect.ts`)**: partial manifests (no `description` required when augmenting an existing aspect) merged across roots, with deduplicated union for `files` and `templates` arrays.
+- **`aspects/<name>/aspect.json` (or `aspect.ts`)**: partial manifests (no `description` required when augmenting an existing aspect) merged across roots, with deduplicated union for `files`, `symlinks`, and `templates` arrays.
 - **`aspects/<name>/index.ts`**: imported from every root that provides one; tasks, handlers, and `variables()` callbacks chain in root order.
 - **`resource.*`**: `file()`, `template()`, and `support()` resolve top-down (highest-precedence overlay shadows lower roots); `files()` and `templates()` union globs with shadowing; `allFiles()` and `allTemplates()` return every existing copy from lowest to highest precedence for direct use with `mergePaths()`.
 
